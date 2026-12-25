@@ -93,6 +93,9 @@
       font-size: 0.95rem;
       color: var(--text);
     }
+    a {
+      color: var(--accent);
+    }
     .meta {
       display: flex;
       flex-wrap: wrap;
@@ -118,6 +121,14 @@
       padding: 1px 6px;
       border-radius: 6px;
     }
+    .notice {
+      background: var(--pill);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
     footer {
       text-align: center;
       font-size: 0.85rem;
@@ -142,58 +153,79 @@
       <div class="meta">
         <span class="badge">Pengembang: Yumika Software</span>
         <span class="badge">Paket: com.yumikasoftware.dompetku</span>
-        <span class="badge">Diperbarui: 23 Desember 2026</span>
+        <span class="badge">Diperbarui: 25 Desember 2026</span>
       </div>
       <p>
-        <strong>DompetKu: Catatan Keuangan</strong> adalah aplikasi manajemen keuangan pribadi yang dirancang dengan prinsip
+        <strong>DompetKu: Catatan Keuangan</strong> adalah aplikasi pencatatan keuangan pribadi yang dirancang dengan prinsip
         <strong>100% lokal dan privat (offline-first, tanpa server pengembang)</strong>. Kebijakan Privasi ini menjelaskan
-        bagaimana data disimpan, digunakan, dan dilindungi saat Anda menggunakan aplikasi ini.
+        bagaimana data disimpan, dilindungi, diproses, dan dikendalikan saat Anda menggunakan aplikasi ini sesuai standar
+        Google Play serta prinsip <strong>UU Pelindungan Data Pribadi (UU No. 27 Tahun 2022)</strong>.
       </p>
 
       <h3>1. Data yang Tidak Kami Kumpulkan</h3>
       <ul>
-        <li>Kami <strong>tidak</strong> mengoperasikan server backend, akun login, atau cloud database milik pengembang.</li>
-        <li>Kami <strong>tidak</strong> mengumpulkan, menjual, atau membagikan data transaksi, saldo dompet, anggaran, tabungan, maupun catatan hutang/piutang Anda kepada pihak ketiga.</li>
-        <li>Aplikasi ini <strong>tidak</strong> menyertakan iklan (ads SDK) maupun SDK analitik/pelacak pihak ketiga (analytics/crash telemetry).</li>
+        <li>Kami <strong>tidak</strong> mengoperasikan server backend, sistem login wajib, atau cloud database milik pengembang.</li>
+        <li>Kami <strong>tidak</strong> mengumpulkan, menyimpan, menjual, menyewakan, atau membagikan data transaksi, saldo dompet, anggaran, portofolio tabungan/aset, catatan hutang/piutang, maupun foto struk Anda kepada pihak mana pun.</li>
+        <li>Aplikasi ini <strong>tidak</strong> memuat iklan (ads SDK) maupun SDK analitik, pelacakan lintas aplikasi, IMEI, atau Advertising ID.</li>
       </ul>
 
-      <h3>2. Penyimpanan Lokal di Perangkat</h3>
+      <h3>2. Penyimpanan Lokal &amp; Standar Keamanan Perangkat</h3>
       <ul>
-        <li><strong>Database Keuangan:</strong> Seluruh transaksi, dompet, kategori, anggaran, target tabungan, hutang/piutang, dan jadwal berulang disimpan lokal di database SQLite (<code>dompetku.db</code>) pada perangkat Anda.</li>
-        <li><strong>Keamanan Kredensial:</strong> Token Bot Telegram (opsional), Gemini API Key (opsional), serta hash+salt PIN aplikasi disimpan terenkripsi menggunakan <strong>Android Keystore</strong> (melalui penyimpanan aman perangkat).</li>
-        <li><strong>Biometrik:</strong> Fitur buka kunci sidik jari/biometrik diproses sepenuhnya oleh sistem operasi Android. Aplikasi tidak pernah membaca atau menyimpan data biometrik Anda.</li>
-        <li><strong>Log Error Lokal:</strong> Aplikasi menyimpan maksimal 200 log diagnostik error secara lokal di perangkat Anda. Token, API key, header otorisasi, dan kredensial panjang otomatis disensor (redacted). Log tidak pernah dikirim otomatis; Anda hanya membagikannya bila menekan tombol Kirim Email/Salin/Bagikan sendiri.</li>
+        <li><strong>Database Keuangan Lokal:</strong> Seluruh catatan transaksi, dompet, kategori, anggaran, langganan/tagihan, target tabungan/aset, dan hutang/piutang disimpan lokal di database SQLite (<code>dompetku.db</code>) pada penyimpanan internal terisolasi aplikasi di perangkat Anda.</li>
+        <li><strong>Foto Struk Belanja:</strong> Foto struk yang Anda pindai atau pilih disimpan secara lokal di penyimpanan internal aplikasi dan tidak pernah diunggah ke server pengembang. Foto hanya dikirim langsung ke satu provider AI aktif yang Anda pilih apabila Anda secara sadar memasang API Key pribadi (opsional). Jika mode <strong>Hemat Token &amp; Privasi Foto (ML Kit → AI Teks)</strong> diaktifkan, foto dibaca offline di perangkat dan hanya teks mentahnya yang dikirim ke AI aktif.</li>
+        <li><strong>Keamanan Kredensial &amp; PIN:</strong> Token Bot Telegram (opsional), API Key AI per provider (opsional: Google Gemini, OpenAI, Anthropic Claude, DeepSeek), serta hash PIN aplikasi yang diturunkan menggunakan <strong>PBKDF2-HMAC-SHA256</strong> (dengan salt acak unik &amp; proteksi jeda percobaan salah) disimpan terenkripsi menggunakan <strong>Android Keystore</strong>.</li>
+        <li><strong>Biometrik:</strong> Buka kunci sidik jari/biometrik diproses sepenuhnya oleh sistem operasi Android. Aplikasi tidak pernah membaca, mengakses, atau menyimpan data biometrik Anda.</li>
+        <li><strong>Perlindungan Backup OS &amp; Jaringan:</strong> Pencadangan otomatis Android Cloud Backup serta transfer perangkat langsung (<em>device-to-device extraction</em>) dinonaktifkan (<code>allowBackup=false</code>) agar database lokal tidak keluar dari perangkat tanpa persetujuan Anda. Seluruh koneksi opsional menggunakan enkripsi <strong>HTTPS (TLS)</strong> dengan validasi sertifikat sistem (lalu lintas HTTP tidak terenkripsi diblokir).</li>
+        <li><strong>Perlindungan Layar &amp; Pembersihan Cache:</strong> Pratinjau layar di menu <em>Recent Apps</em> dilindungi secara otomatis (tirai privasi &amp; pembatasan screenshot Recents di Android 13+). Tersedia pula tombol opsional <strong>Blokir Screenshot &amp; Rekam Layar</strong> (<code>FLAG_SECURE</code>) di menu Keamanan. File export sementara yang berusia lebih dari 1 jam di folder cache aplikasi dibersihkan secara otomatis saat aplikasi dibuka.</li>
       </ul>
 
-      <h3>3. Izin Perangkat yang Digunakan</h3>
+      <h3>3. Log Error &amp; Diagnostik Lokal</h3>
+      <ul>
+        <li>Aplikasi menyimpan maksimal 200 log error teknis secara lokal di perangkat Anda.</li>
+        <li><strong>Data yang tercakup dalam laporan manual:</strong> versi aplikasi, channel distribusi, label platform OS umum (contoh: <code>Android</code> — <strong>tanpa</strong> IMEI, Advertising ID, nomor seri, maupun sidik jari firmware ROM perangkat), waktu kejadian, serta pesan error &amp; <em>stack trace</em> teknis.</li>
+        <li><strong>Redaksi Otomatis:</strong> Token Bot Telegram, API Key AI (<code>AIza...</code>, <code>sk-...</code>, <code>sk-ant-...</code>), header otorisasi (<code>Bearer</code>, <code>x-api-key</code>, <code>x-goog-api-key</code>), parameter query rahasia, alamat email, nomor telepon, path penyimpanan internal perangkat, dan hash heksadesimal panjang disensor otomatis sebelum disimpan maupun diekspor.</li>
+        <li>Log tidak pernah dikirim otomatis; laporan hanya dibagikan bila Anda sendiri memilih tombol <strong>Email Tim Support</strong>, <strong>Salin Log</strong>, atau <strong>Bagikan (.txt)</strong>.</li>
+      </ul>
+
+      <h3>4. Izin Perangkat yang Digunakan</h3>
       <ul>
         <li><strong>Kamera &amp; Galeri (Opsional):</strong> Hanya digunakan saat Anda memindai atau memilih foto struk belanja. Pemindaian default menggunakan <strong>Google ML Kit Text Recognition</strong> secara offline di perangkat.</li>
-        <li><strong>Notifikasi:</strong> Digunakan untuk pengingat anggaran, jatuh tempo tagihan/hutang, dan ringkasan sinkronisasi Telegram lokal.</li>
-        <li><strong>Internet:</strong> Hanya digunakan untuk fitur opsional berikut yang langsung terhubung dari perangkat Anda ke layanan terkait.</li>
+        <li><strong>Notifikasi:</strong> Digunakan untuk peringatan anggaran lokal, pengingat jatuh tempo tagihan/hutang, dan ringkasan sinkronisasi Telegram.</li>
+        <li><strong>Internet:</strong> Hanya digunakan untuk fitur opsional berikut yang terhubung langsung dari perangkat Anda ke layanan terkait.</li>
       </ul>
 
-      <h3>4. Integrasi Pihak Ketiga Opsional (Koneksi Langsung dari Perangkat)</h3>
-      <p>Jika Anda mengaktifkannya sendiri, perangkat Anda terhubung <strong>langsung</strong> (tanpa perantara server Yumika Software) ke:</p>
+      <h3>5. Integrasi Pihak Ketiga Opsional (Koneksi Langsung dari Perangkat)</h3>
+      <p>Jika Anda mengaktifkannya sendiri, perangkat Anda terhubung <strong>langsung</strong> (tanpa perantara server Yumika Software) ke layanan berikut. Khusus fitur <strong>Asisten AI (BYOK)</strong>, aplikasi <strong>hanya</strong> menghubungi <strong>satu provider aktif</strong> yang Anda pilih:</p>
       <ul>
-        <li><strong>Telegram Bot API (<code>api.telegram.org</code>):</strong> Menggunakan Bot Token pribadi Anda dari <code>@BotFather</code> untuk mengirim/menerima catatan transaksi dan laporan hanya dengan Chat ID yang masuk whitelist Anda. Tunduk pada Kebijakan Privasi Telegram.</li>
-        <li><strong>Google Gemini API (<code>generativelanguage.googleapis.com</code>):</strong> Opsional (Bring Your Own Key) untuk pembacaan foto struk dan teks bebas dengan akurasi lebih tinggi. Tanpa API key ini, pemindaian berjalan 100% offline dengan ML Kit.</li>
-        <li><strong>Kurs Valuta Asing (<code>open.er-api.com</code>):</strong> Opsional untuk memperbarui nilai tukar referensi mata uang asing tanpa mengirim data pribadi atau saldo Anda.</li>
+        <li><strong>Telegram Bot API (<code>api.telegram.org</code>):</strong> Menggunakan Bot Token pribadi Anda dari <code>@BotFather</code> dan dibatasi hanya untuk Chat ID yang masuk whitelist Anda. Lihat <a href="https://telegram.org/privacy" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Telegram</a>.</li>
+        <li><strong>Google Gemini API (<code>generativelanguage.googleapis.com</code>):</strong> Opsional (BYOK, dikirim melalui header <code>x-goog-api-key</code>) untuk pembacaan foto struk dan teks bebas. Lihat <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Google</a>.</li>
+        <li><strong>OpenAI API (<code>api.openai.com</code>):</strong> Opsional (BYOK) untuk pembacaan foto struk dan teks bebas. Lihat <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener noreferrer">Kebijakan Privasi OpenAI</a>.</li>
+        <li><strong>Anthropic Claude API (<code>api.anthropic.com</code>):</strong> Opsional (BYOK) untuk pembacaan foto struk dan teks bebas. Lihat <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Anthropic</a>.</li>
+        <li><strong>DeepSeek API (<code>api.deepseek.com</code>):</strong> Opsional (BYOK) untuk pembacaan foto struk dan teks bebas (otomatis memakai teks OCR ML Kit jika model tidak mendukung gambar). Lihat <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" target="_blank" rel="noopener noreferrer">Kebijakan Privasi DeepSeek</a>.</li>
+        <li><strong>Kurs Valuta Asing (<code>open.er-api.com</code>):</strong> Opsional untuk mengambil referensi nilai tukar mata uang asing tanpa mengirim data pribadi, saldo, atau portofolio Anda.</li>
         <li><strong>Harga Referensi Emas (<code>cdn.jsdelivr.net</code>):</strong> Opsional (hanya saat Anda menekan tombol Ambil Referensi XAU Online) untuk mengambil harga spot global XAU/IDR sebagai referensi valuasi aset emas tanpa mengirim data pribadi atau portofolio Anda.</li>
-        <li><strong>Google Play In-App Updates:</strong> Untuk versi Google Play Store, pengecekan pembaruan menggunakan API resmi Google Play Core.</li>
+        <li><strong>Google Play In-App Updates:</strong> Khusus build Google Play Store, pengecekan pembaruan menggunakan API resmi Google Play Core.</li>
       </ul>
 
-      <h3>5. Backup, Export &amp; Penghapusan Data</h3>
+      <h3>6. Hak Pengguna, Backup, Export &amp; Penghapusan Data</h3>
+      <p>Sesuai prinsip <strong>UU No. 27 Tahun 2022 (UU PDP)</strong> dan standar perlindungan data internasional (GDPR), karena seluruh data berada secara lokal di perangkat Anda, Anda memegang kendali penuh atas:</p>
       <ul>
-        <li>File export (Excel, CSV, PDF) dan backup JSON dibuat secara lokal saat Anda memintanya. Bot Token, Gemini API Key, dan PIN <strong>tidak pernah</strong> disertakan di dalam file backup JSON.</li>
-        <li><strong>Menghapus Data:</strong> Anda dapat menghapus seluruh data kapan saja melalui menu <strong>Lainnya → Reset Semua Data</strong>, menghapus log diagnostik dari menu <strong>Diagnostik &amp; Laporan Bug</strong>, atau menghapus instalasi aplikasi (uninstall) yang otomatis menghapus seluruh data lokal di perangkat.</li>
+        <li><strong>Hak Akses &amp; Koreksi:</strong> Anda dapat melihat, mencari, dan mengubah seluruh catatan langsung di dalam aplikasi kapan saja.</li>
+        <li><strong>Hak Portabilitas Data:</strong> Anda dapat mengekspor data ke Excel (<code>.xlsx</code>), CSV, PDF bulanan, atau file backup JSON kapan saja. Bot Token, Gemini API Key, dan kredensial PIN <strong>tidak pernah</strong> disertakan di dalam file backup JSON.</li>
+        <li><strong>Hak Penghapusan:</strong> Anda dapat menghapus seluruh data secara permanen melalui menu <strong>Lainnya → Reset Semua Data</strong>, menghapus log diagnostik dari menu <strong>Diagnostik &amp; Laporan Bug</strong>, atau menghapus instalasi aplikasi (<em>uninstall</em>).</li>
+        <li><strong>Transfer Data Lintas Negara:</strong> Pengembang tidak mentransfer data pribadi Anda ke luar perangkat maupun ke luar negeri.</li>
       </ul>
 
-      <h3>6. Privasi Anak</h3>
+      <h3>7. Privasi Anak</h3>
       <p>Aplikasi ini tidak ditujukan untuk anak-anak di bawah usia 13 tahun dan tidak secara sengaja mengumpulkan informasi pribadi dari anak-anak.</p>
 
-      <h3>7. Kontak &amp; Perubahan Kebijakan</h3>
+      <div class="notice">
+        <strong>Disclaimer Alat Pencatatan Pribadi:</strong> DompetKu: Catatan Keuangan murni merupakan alat bantu pencatatan dan perencanaan keuangan pribadi secara lokal. Aplikasi ini <strong>bukan</strong> bank, layanan pinjaman, dompet digital berizin, broker/platform investasi, maupun penasihat keuangan. Seluruh angka valuasi tabungan, aset, kurs, dan harga emas referensi dicatat untuk kebutuhan informasi pribadi pengguna.
+      </div>
+
+      <h3>8. Kontak &amp; Perubahan Kebijakan</h3>
       <p>
-        Jika ada pertanyaan mengenai Kebijakan Privasi ini atau permintaan bantuan, silakan hubungi:<br />
+        Kebijakan ini dapat diperbarui sewaktu-waktu seiring peningkatan fitur atau kepatuhan regulasi dengan tanggal pembaruan terbaru tercantum di bagian atas dokumen. Untuk pertanyaan privasi atau dukungan teknis, hubungi:<br />
         <strong>Yumika Software</strong> — <a href="mailto:yumikasoftware@gmail.com">yumikasoftware@gmail.com</a>
       </p>
     </section>
@@ -203,57 +235,79 @@
       <div class="meta">
         <span class="badge">Developer: Yumika Software</span>
         <span class="badge">Package: com.yumikasoftware.dompetku</span>
-        <span class="badge">Last Updated: December 23, 2026</span>
+        <span class="badge">Last Updated: December 25, 2026</span>
       </div>
       <p>
-        <strong>DompetKu: Catatan Keuangan</strong> is a personal finance management app built with a
-        <strong>100% local and private (offline-first, zero developer server)</strong> architecture. This Privacy Policy explains how your data is handled when you use the app.
+        <strong>DompetKu: Catatan Keuangan</strong> is a personal finance tracking app built with a
+        <strong>100% local and private (offline-first, zero developer server)</strong> architecture. This Privacy Policy explains
+        how data is stored, protected, processed, and controlled in line with Google Play requirements, Indonesia's
+        <strong>Personal Data Protection Law (UU No. 27/2022)</strong>, and international privacy standards.
       </p>
 
       <h3>1. Data We Do Not Collect</h3>
       <ul>
-        <li>We do <strong>not</strong> operate any developer backend server, user login system, or cloud database.</li>
-        <li>We do <strong>not</strong> collect, sell, rent, or share your financial transactions, wallet balances, budgets, savings goals, or debt records with any third party.</li>
-        <li>The app contains <strong>no</strong> advertising SDKs and <strong>no</strong> third-party analytics or crash-reporting trackers.</li>
+        <li>We do <strong>not</strong> operate any developer backend server, mandatory user login system, or cloud database.</li>
+        <li>We do <strong>not</strong> collect, store, sell, rent, or share your financial transactions, wallet balances, budgets, savings/asset portfolio, debt records, or receipt photos with any third party.</li>
+        <li>The app contains <strong>no</strong> advertising SDKs, analytics trackers, cross-app tracking, IMEI collection, or Advertising ID usage.</li>
       </ul>
 
-      <h3>2. Local On-Device Storage</h3>
+      <h3>2. Local Storage &amp; Device Security Safeguards</h3>
       <ul>
-        <li><strong>Financial Database:</strong> All financial records are stored locally in an SQLite database (<code>dompetku.db</code>) on your device.</li>
-        <li><strong>Sensitive Credentials:</strong> Your optional Telegram Bot Token, optional Gemini API Key, and salted PIN hash are stored using encrypted storage backed by the <strong>Android Keystore</strong>.</li>
+        <li><strong>Local Financial Database:</strong> All financial records are stored locally in an SQLite database (<code>dompetku.db</code>) within the app's sandboxed internal storage on your device.</li>
+        <li><strong>Receipt Photos:</strong> Scanned or selected receipt photos are saved locally inside app storage and never uploaded to any developer server. They are transmitted directly to the single active AI provider you select only if you explicitly supply your own optional API key. When <strong>Token-Saver &amp; Photo Privacy (ML Kit → AI Text)</strong> mode is enabled, OCR runs offline on-device and only extracted text is sent to the active AI provider.</li>
+        <li><strong>Credentials &amp; PIN Security:</strong> Optional Telegram Bot Tokens, optional per-provider AI API Keys (Google Gemini, OpenAI, Anthropic Claude, DeepSeek), and your app PIN hash (derived using <strong>PBKDF2-HMAC-SHA256</strong> with a unique random salt and failed-attempt cooldown) are stored using encrypted storage backed by the <strong>Android Keystore</strong>.</li>
         <li><strong>Biometrics:</strong> Fingerprint/biometric unlock is handled entirely by the Android OS. The app never reads or stores biometric data.</li>
-        <li><strong>Local Diagnostic Logs:</strong> Up to 200 sanitized error logs are stored locally on your device. Secrets, tokens, API keys, and auth headers are automatically redacted. Logs are never transmitted automatically; they are shared only when you explicitly choose Email, Copy, or Share.</li>
+        <li><strong>OS Backup &amp; Network Hardening:</strong> Android Cloud Backup and device-to-device data extraction are disabled (<code>allowBackup=false</code>) so your local database does not leave your device without explicit user action. All optional network requests enforce <strong>HTTPS (TLS)</strong> with system certificate validation (cleartext HTTP is blocked).</li>
+        <li><strong>Screen Privacy &amp; Cache Cleanup:</strong> Recent Apps previews are automatically obscured (Recents screenshot restriction on Android 13+ and an in-app privacy curtain on older versions), and users may optionally enable <strong>Block Screenshots &amp; Screen Recording</strong> (<code>FLAG_SECURE</code>) in Security settings. Stale temporary export files older than 1 hour in the app cache are automatically deleted on launch.</li>
       </ul>
 
-      <h3>3. Device Permissions</h3>
+      <h3>3. Local Diagnostic Error Logs</h3>
+      <ul>
+        <li>The app retains up to 200 technical error logs strictly on your device.</li>
+        <li><strong>What manual reports include:</strong> app version, distribution channel, generic OS label (e.g., <code>Android</code> — <strong>excluding</strong> IMEI, Advertising ID, serial numbers, and device ROM firmware fingerprints), timestamps, and technical error messages/stack traces.</li>
+        <li><strong>Automatic Redaction:</strong> Telegram bot tokens, AI API keys (<code>AIza...</code>, <code>sk-...</code>, <code>sk-ant-...</code>), auth headers (<code>Bearer</code>, <code>x-api-key</code>, <code>x-goog-api-key</code>), sensitive query parameters, email addresses, phone numbers, internal storage paths, and long hex hashes are automatically redacted before storage and export.</li>
+        <li>Logs are never sent automatically; they are shared only when you explicitly choose <strong>Email Support</strong>, <strong>Copy Log</strong>, or <strong>Share (.txt)</strong>.</li>
+      </ul>
+
+      <h3>4. Device Permissions</h3>
       <ul>
         <li><strong>Camera &amp; Photos (Optional):</strong> Used only when you scan or pick a receipt image. Default OCR runs offline on-device via <strong>Google ML Kit Text Recognition</strong>.</li>
         <li><strong>Notifications:</strong> Used for local budget alerts, bill/debt due reminders, and Telegram sync updates.</li>
-        <li><strong>Internet:</strong> Used solely for optional direct connections from your device listed below.</li>
+        <li><strong>Internet:</strong> Used solely for optional direct device-to-service connections listed below.</li>
       </ul>
 
-      <h3>4. Optional Third-Party Services (Direct Device Connections)</h3>
-      <p>If explicitly enabled by you, your device connects <strong>directly</strong> (without any Yumika Software intermediary server) to:</p>
+      <h3>5. Optional Third-Party Services (Direct Device Connections)</h3>
+      <p>If explicitly enabled by you, your device connects <strong>directly</strong> (without any Yumika Software intermediary server) to the services below. For the optional <strong>AI Assistant (BYOK)</strong>, the app contacts <strong>only the single active provider</strong> you selected:</p>
       <ul>
-        <li><strong>Telegram Bot API (<code>api.telegram.org</code>):</strong> Uses your own bot token from <code>@BotFather</code> and restricts access to your whitelisted Chat ID.</li>
-        <li><strong>Google Gemini API (<code>generativelanguage.googleapis.com</code>):</strong> Optional Bring-Your-Own-Key receipt and text parsing. Without it, receipt scanning runs completely offline via ML Kit.</li>
+        <li><strong>Telegram Bot API (<code>api.telegram.org</code>):</strong> Uses your own bot token from <code>@BotFather</code> and restricts access to your whitelisted Chat ID. See <a href="https://telegram.org/privacy" target="_blank" rel="noopener noreferrer">Telegram's Privacy Policy</a>.</li>
+        <li><strong>Google Gemini API (<code>generativelanguage.googleapis.com</code>):</strong> Optional BYOK (sent via <code>x-goog-api-key</code> header) for receipt and text parsing. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
+        <li><strong>OpenAI API (<code>api.openai.com</code>):</strong> Optional BYOK for receipt and text parsing. See <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener noreferrer">OpenAI's Privacy Policy</a>.</li>
+        <li><strong>Anthropic Claude API (<code>api.anthropic.com</code>):</strong> Optional BYOK for receipt and text parsing. See <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">Anthropic's Privacy Policy</a>.</li>
+        <li><strong>DeepSeek API (<code>api.deepseek.com</code>):</strong> Optional BYOK for receipt and text parsing (automatically falls back to ML Kit OCR text if the selected model is text-only). See <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" target="_blank" rel="noopener noreferrer">DeepSeek's Privacy Policy</a>.</li>
         <li><strong>Exchange Rate API (<code>open.er-api.com</code>):</strong> Fetches reference currency rates only, without sending any personal or financial data.</li>
         <li><strong>Gold Reference Price Feed (<code>cdn.jsdelivr.net</code>):</strong> Optional (fetched only when you tap Fetch Online XAU Reference) to retrieve the global XAU/IDR spot reference price for gold valuation, without sending any personal or portfolio data.</li>
         <li><strong>Google Play In-App Updates:</strong> Play Store builds use the official Google Play Core API to check for app updates.</li>
       </ul>
 
-      <h3>5. Backups, Exports &amp; Data Deletion</h3>
+      <h3>6. User Rights, Backups, Exports &amp; Data Deletion</h3>
+      <p>Consistent with Indonesia's <strong>UU No. 27/2022 (PDP Law)</strong> and GDPR principles, because all data resides locally on your device, you retain full direct control over:</p>
       <ul>
-        <li>Exports (Excel, CSV, PDF) and JSON backups are generated locally on request. Bot tokens, Gemini API keys, and PIN credentials are <strong>never</strong> included in JSON backups.</li>
-        <li><strong>Data Deletion:</strong> You may permanently delete all local data anytime via <strong>Settings → Reset All Data</strong>, clear diagnostic logs in <strong>Diagnostics &amp; Bug Report</strong>, or uninstall the app to wipe all on-device storage.</li>
+        <li><strong>Access &amp; Correction:</strong> View, search, and edit all records directly inside the app at any time.</li>
+        <li><strong>Data Portability:</strong> Export records to Excel (<code>.xlsx</code>), CSV, monthly PDF, or JSON backups on request. Bot tokens, Gemini API keys, and PIN credentials are <strong>never</strong> included in JSON backups.</li>
+        <li><strong>Deletion:</strong> Permanently delete all local data anytime via <strong>Settings → Reset All Data</strong>, clear diagnostic logs in <strong>Diagnostics &amp; Bug Report</strong>, or uninstall the app.</li>
+        <li><strong>Cross-Border Transfers:</strong> Yumika Software performs no cross-border transfer of your personal financial data.</li>
       </ul>
 
-      <h3>6. Children's Privacy</h3>
+      <h3>7. Children's Privacy</h3>
       <p>This app is not directed to children under 13 and does not knowingly collect personal information from children.</p>
 
-      <h3>7. Contact</h3>
+      <div class="notice">
+        <strong>Personal Bookkeeping Disclaimer:</strong> DompetKu: Catatan Keuangan is strictly a local personal bookkeeping and budgeting tool. It is <strong>not</strong> a bank, lender, licensed e-wallet, investment brokerage, or financial advisor. All savings/asset valuations, FX rates, and gold spot references are provided solely for personal recordkeeping.
+      </div>
+
+      <h3>8. Contact &amp; Policy Updates</h3>
       <p>
-        For privacy inquiries or support, please contact:<br />
+        We may update this Privacy Policy periodically as features or regulations evolve, reflecting the latest date above. For privacy inquiries or support, please contact:<br />
         <strong>Yumika Software</strong> — <a href="mailto:yumikasoftware@gmail.com">yumikasoftware@gmail.com</a>
       </p>
     </section>
