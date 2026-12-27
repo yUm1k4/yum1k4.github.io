@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kebijakan Privasi — CamEdit: PDF Scanner &amp; OCR</title>
+  <style>
+    :root {
+      --bg: #f6faf8;
+      --card: #ffffff;
+      --text: #102a22;
+      --muted: #4b635b;
+      --primary: #064e3b;
+      --accent: #0f766e;
+      --border: #d7e5df;
+      --pill: #e6f4ef;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1613;
+        --card: #11211d;
+        --text: #e6f2ee;
+        --muted: #9eb5ad;
+        --primary: #34d399;
+        --accent: #2dd4bf;
+        --border: #1f3932;
+        --pill: #173029;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 28px 16px 56px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 8px 28px rgba(6, 78, 59, 0.08);
+    }
+    .pill {
+      display: inline-block;
+      background: var(--pill);
+      color: var(--primary);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      color: var(--primary);
+      margin: 0 0 8px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+    }
+    h2 {
+      color: var(--accent);
+      margin: 26px 0 8px;
+      font-size: 1.18rem;
+    }
+    p, li { color: var(--text); }
+    .meta { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; }
+    code {
+      background: var(--pill);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 30px 0;
+    }
+    a { color: var(--accent); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="pill">Yumika Software • 100% Lokal &amp; Offline-First</div>
+      <h1>Kebijakan Privasi — CamEdit: PDF Scanner &amp; OCR</h1>
+      <p class="meta">
+        Terakhir diperbarui: 27 Desember 2026 &nbsp;|&nbsp;
+        Package ID: <code>com.yumikasoftware.camedit</code>
+      </p>
+
+      <h2>1. Prinsip Utama: Privasi Penuh di Perangkat</h2>
+      <p><strong>CamEdit</strong> dirancang 100% lokal (<em>offline-first</em>) tanpa server pengembang, tanpa wajib login/akun, tanpa iklan di versi MVP, dan tanpa watermark. Seluruh foto dokumen, hasil pindaian OCR, tanda tangan digital, folder brankas, dan file PDF disimpan sepenuhnya di penyimpanan lokal perangkat Anda (<code>allowBackup="false"</code>).</p>
+
+      <h2>2. Izin Perangkat yang Digunakan</h2>
+      <ul>
+        <li><strong>Kamera:</strong> Memindai dokumen fisik, KTP/SIM/kartu ID, dan foto tanda tangan dari kertas putih.</li>
+        <li><strong>Galeri / Penyimpanan:</strong> Mengimpor foto atau file PDF lama yang ingin diedit, serta menyimpan/membagikan hasil ekspor PDF/JPG/PNG.</li>
+        <li><strong>Biometrik (Sidik Jari / Face Unlock):</strong> Mengunci dan membuka folder dokumen sensitif di fitur Brankas. Data biometrik diproses oleh sistem operasi Android/iOS dan tidak pernah diakses atau disimpan oleh CamEdit.</li>
+      </ul>
+
+      <h2>3. Pemrosesan On-Device (ML Kit &amp; PDF)</h2>
+      <p>Deteksi tepi dokumen (Google ML Kit Document Scanner) dan pengenalan teks OCR (Google ML Kit Text Recognition) berjalan secara lokal di perangkat Anda. Kami tidak pernah mengunggah gambar dokumen atau teks OCR Anda ke server Yumika Software maupun pihak ketiga.</p>
+
+      <h2>4. Diagnostik &amp; Laporan Bug</h2>
+      <p>CamEdit mencatat log error teknis secara lokal untuk membantu perbaikan bug. Sebelum disimpan atau dibagikan, sistem secara otomatis menyensor path lokal, email, nomor HP, dan API key. Log tidak pernah dikirim otomatis — hanya Anda yang dapat menyalin atau mengirimkannya lewat email ke <code>yumikasoftware@gmail.com</code>.</p>
+
+      <h2>5. Ketentuan Penggunaan Fitur Edit Teks</h2>
+      <p>Fitur Edit Teks di tempat ditujukan untuk koreksi pribadi, merapikan catatan, atau perbaikan darurat dokumen milik sendiri. Pengguna dilarang keras menyalahgunakan aplikasi untuk pemalsuan dokumen resmi, identitas, ijazah, atau dokumen hukum lainnya.</p>
+
+      <hr />
+
+      <h2>English Summary — Privacy Policy</h2>
+      <p><strong>CamEdit: PDF Scanner &amp; OCR</strong> by <strong>Yumika Software</strong> (<code>com.yumikasoftware.camedit</code>) is a 100% local, offline-first app with zero mandatory accounts, zero watermarks, and zero background cloud uploads. All scanned images, OCR text, signatures, locked vault folders, and exported PDFs remain exclusively on your device. Camera, photo library, and biometric permissions are used strictly for scanning, importing/exporting, and unlocking private folders. Diagnostic logs are stored locally with automatic redaction and are never transmitted automatically.</p>
+
+      <h2>6. Kontak / Contact</h2>
+      <p><strong>Yumika Software</strong><br />
+      Email: <a href="mailto:yumikasoftware@gmail.com">yumikasoftware@gmail.com</a></p>
+    </div>
+    <footer>&copy; 2026 Yumika Software. All rights reserved.</footer>
+  </div>
+</body>
+</html>
