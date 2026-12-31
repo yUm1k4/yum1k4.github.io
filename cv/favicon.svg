@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Zainudin Abdullah ZA monogram">
+  <rect width="32" height="32" rx="7" fill="#111113"/>
+  <path d="M5.5 10.5H14.5L5.5 21.5H14.5" fill="none" stroke="#FAFAFA" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M17.5 21.5L21.75 10.5L26 21.5M18.9 18H24.6" fill="none" stroke="#FAFAFA" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <rect x="25.25" y="5.5" width="3.5" height="3.5" fill="#047857"/>
+</svg>
